@@ -94,7 +94,8 @@ Organisations should have recovery plans, regular backups and monitoring systems
 
 ## Apply Tasks:
 
-M2T4 - Views, Indexing, Window Functions and Explain 
+M2T4 - Views, Indexing, Window Functions and Explain
+For this exercise I inserted my own data I got AI to generate as I did not see the flights.txt file until after completing. 
 
 1) Top routes by recent revenue Return the top 10 routes (dep/arr IATA) by 30-day revenue. Use correct joins and pre-aggregate payments to avoid fan-out.
   <img width="1143" height="826" alt="image" src="https://github.com/user-attachments/assets/c1a8431e-6e0e-4aa0-a284-6f06cc61e07a" />
