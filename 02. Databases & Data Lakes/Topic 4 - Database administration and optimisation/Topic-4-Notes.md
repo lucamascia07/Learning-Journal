@@ -91,9 +91,5 @@ Human error was highlighted in the webinar as a leading cause of data centre out
 
 Organisations should have recovery plans, regular backups and monitoring systems in place to minimise downtime and maintain business operations.
 
-### Learning Summary
-
-This topic covered the importance of maintaining database performance, reliability, security and availability. Key areas included data profiling, database archiving, query optimisation, indexing, recovery methods and preventing database outages.
-
 
 
