@@ -66,3 +66,25 @@ Used in databases, Computed only on-demand – slow at runtime and always up to 
 
 ## What is a Materialized view 
 Used in data warehouses, Precomputed offline – fast at runtime and may have stale (old) data
+
+## Apply Tasks:
+
+### M2T3 Activity - Joins, Grouping & Nesting
+
+#### Questions:
+1) Unpaid CONFIRMED bookings with customer email, fare, and outstanding amount.
+<img width="1184" height="786" alt="image" src="https://github.com/user-attachments/assets/a9f1d8b1-5a60-47e5-891d-1ac4d876ecb9" />
+
+2) Top 10 customers by lifetime revenue (sum of payments), showing counts & average fare.
+  <img width="1118" height="714" alt="image" src="https://github.com/user-attachments/assets/91db8c62-f8cb-4e8a-8e54-bb0642fc8f37" />
+ 
+3) For the last 14 days, produce a daily series of booked vs paid bookings (hint: recursive CTE to create dates).
+<img width="1281" height="826" alt="image" src="https://github.com/user-attachments/assets/cc277b83-e676-45f7-9f7f-7deed41d4d95" />
+
+4) Find airport pairs that had flights both ways on the same calendar day and rank by total flights that day.
+  <img width="1277" height="832" alt="image" src="https://github.com/user-attachments/assets/1985c301-2274-4dfe-8481-165d9934b039" />
+
+5) Show routes whose 30-day revenue fell below 1,000 after being above 5,000 in the preceding 30 days (two CTEs + join).
+<img width="1252" height="837" alt="image" src="https://github.com/user-attachments/assets/16f6e933-5e66-49c5-b190-df571c3efa3e" />
+Initially no rows returned due to sample data but I added one historical high-revenue booking to make question 5 return a meaningful result. 
+
