@@ -92,4 +92,87 @@ Human error was highlighted in the webinar as a leading cause of data centre out
 Organisations should have recovery plans, regular backups and monitoring systems in place to minimise downtime and maintain business operations.
 
 
+## Apply Tasks:
+
+M2T4 - Views, Indexing, Window Functions and Explain 
+
+1) Top routes by recent revenue Return the top 10 routes (dep/arr IATA) by 30-day revenue. Use correct joins and pre-aggregate payments to avoid fan-out.
+  <img width="1143" height="826" alt="image" src="https://github.com/user-attachments/assets/c1a8431e-6e0e-4aa0-a284-6f06cc61e07a" />
+
+2) Unpaid, non-cancelled bookings List booking_id, email, base_fare, total_paid, outstanding where status='CONFIRMED' and no full payment exists.
+  <img width="1263" height="832" alt="image" src="https://github.com/user-attachments/assets/9cf63570-f846-460a-aa17-82430842f405" />
+
+3) Monthly booking mix (pivot) For each month, show total, confirmed, pending, cancelled as columns.
+<img width="1189" height="403" alt="image" src="https://github.com/user-attachments/assets/9f679eac-e3e0-438e-a3e9-82d40c2d0ba0" />
+
+4) Windows: running revenue + recency gap
+a. Running customer revenue ordered by paid_at.
+<img width="1256" height="830" alt="image" src="https://github.com/user-attachments/assets/55820867-1748-4d2c-8b6a-9eec48e5f435" />
+
+b. Days since previous booking per customer.
+<img width="1238" height="821" alt="image" src="https://github.com/user-attachments/assets/25836763-d468-4dbe-af79-32f97b5d6863" />
+
+5) Index + EXPLAIN improvement Pick any query you wrote (e.g., “customer totals last 90 days”).
+a. Run EXPLAIN QUERY PLAN … and capture the plan.
+<img width="1263" height="323" alt="image" src="https://github.com/user-attachments/assets/1ab9a259-aeb2-4a05-8509-21a2fa3ac158" />
+
+b. Add one targeted index. 
+CREATE INDEX IF NOT EXISTS idx_payment_paid_at_booking
+ON payment(paid_at, booking_id);
+
+c. Re-run and note the change (ideally SCAN → SEARCH USING INDEX, or removal of USING TEMP B-TREE
+<img width="1257" height="340" alt="image" src="https://github.com/user-attachments/assets/30bc5f17-f696-4cb4-8dc6-75bc4899dba5" />
+
+### Extension Task:
+
+#### A – Payment quarantine trigger
+<img width="454" height="411" alt="image" src="https://github.com/user-attachments/assets/1c7e8290-c580-4e1c-a09b-998153c93405" />
+
+Disposable Test:
+<img width="1205" height="253" alt="image" src="https://github.com/user-attachments/assets/54ff22d9-3810-492b-b112-25fc49805701" />
+
+#### B – Incremental revenue table
+Step 1 – Create and populate the monthly revenue table
+<img width="492" height="278" alt="image" src="https://github.com/user-attachments/assets/6ec16b63-88e9-4996-9909-daf9c573b499" />
+
+Step 2 – Create the insert and delete triggers
+<img width="811" height="381" alt="image" src="https://github.com/user-attachments/assets/43a518f4-118f-4f0f-9a72-03c6f61d58ea" />
+
+<img width="914" height="323" alt="image" src="https://github.com/user-attachments/assets/ab810323-4f16-4ffe-b19a-e11949bbe99c" />
+
+Now insert a disposable payment:
+<img width="995" height="61" alt="image" src="https://github.com/user-attachments/assets/cd5e9011-6ffd-4240-9a5b-b225e139c559" />
+
+Current months revenue now increased by 10 gdp:
+<img width="1269" height="205" alt="image" src="https://github.com/user-attachments/assets/b92eb381-2e34-46a7-a12a-678a8c23f0a7" />
+
+#### C – Payment audit trail
+
+Step 1 – Create the audit table
+<img width="422" height="235" alt="image" src="https://github.com/user-attachments/assets/c7cdc73d-a51c-49fd-9dbb-7e00112330a5" />
+
+Step 2 – Create the audit triggers
+<img width="580" height="501" alt="image" src="https://github.com/user-attachments/assets/12e68dbd-a7de-4ac5-b7bb-a187c7d3a6e7" />
+
+Step 3 - Test Audit Trigers:
+
+Insert a disposable test payment: <img width="944" height="61" alt="image" src="https://github.com/user-attachments/assets/d35c8f48-b3eb-4963-9504-3a12b70153fc" />
+
+I updated the payment amount then restored it and as expected there are two update rows with the previous ammounts:
+<img width="1245" height="329" alt="image" src="https://github.com/user-attachments/assets/27ccf78e-cae5-4836-b21f-e2419c8bca1c" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
