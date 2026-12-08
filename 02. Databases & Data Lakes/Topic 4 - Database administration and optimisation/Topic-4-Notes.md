@@ -156,7 +156,8 @@ Step 2 – Create the audit triggers
 
 Step 3 - Test Audit Trigers:
 
-Insert a disposable test payment: <img width="944" height="61" alt="image" src="https://github.com/user-attachments/assets/d35c8f48-b3eb-4963-9504-3a12b70153fc" />
+Insert a disposable test payment: 
+<img width="944" height="61" alt="image" src="https://github.com/user-attachments/assets/d35c8f48-b3eb-4963-9504-3a12b70153fc" />
 
 I updated the payment amount then restored it and as expected there are two update rows with the previous ammounts:
 <img width="1245" height="329" alt="image" src="https://github.com/user-attachments/assets/27ccf78e-cae5-4836-b21f-e2419c8bca1c" />
