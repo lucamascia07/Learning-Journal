@@ -69,3 +69,22 @@
 - Resilient: Can handle routine failures.
 - Idempotent: Produces consistent output when rerun.
 - Scalable: Can handle large datasets and higher workloads.
+
+## Apply Tasks:
+
+MongoDB
+1. Insert & Retrieve: add 3 of your own “student” documents, then run find() to check them.
+<img width="723" height="538" alt="image" src="https://github.com/user-attachments/assets/c8a67e4b-626e-49da-b56e-3c2cdb01e100" />
+
+2. Filter: find all students studying “Math.”
+<img width="871" height="402" alt="image" src="https://github.com/user-attachments/assets/7bd1d17b-173b-429f-9863-93f8e8f7734c" />
+
+3. Update: Change one student’s age or add a new subject.
+<img width="676" height="106" alt="image" src="https://github.com/user-attachments/assets/24e22524-da7e-4213-b0ee-d929dcf4fdaf" />
+
+4. Delete: Remove one student.
+  <img width="1226" height="289" alt="image" src="https://github.com/user-attachments/assets/e5439fc3-ce83-4bbb-baac-a16ab6ef195c" />
+
+5. Aggregation Challenge: Count how many students are in each age group.
+<img width="1209" height="285" alt="image" src="https://github.com/user-attachments/assets/db3c4cd5-2495-4b45-babb-abd131914123" />
+
