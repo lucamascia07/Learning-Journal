@@ -172,3 +172,91 @@ Database features that support data quality include:
 - Triggers to enforce business rules automatically.
 
 These features help prevent incorrect data from entering a database.
+
+## Practical Exercise – Creating a Star Schema Using PostgreSQL
+
+### 1. Creating the Database Tables
+
+<img width="1911" height="701" alt="image" src="https://github.com/user-attachments/assets/26eb165e-cc6e-4460-8a11-2bc5495f31d4" />
+
+<img width="536" height="382" alt="image" src="https://github.com/user-attachments/assets/57b1dda7-1f4f-4dcd-b168-e8c38100d28f" />
+
+### 2. Inserting the Sample Data
+
+<img width="641" height="679" alt="image" src="https://github.com/user-attachments/assets/237aef1c-9d9a-4ba6-941f-05f3597b7ffc" />
+
+<img width="533" height="347" alt="image" src="https://github.com/user-attachments/assets/56545b93-9a3d-4436-b685-1de81484e84b" />
+
+### 3. Creating the SQL View
+
+<img width="1902" height="696" alt="image" src="https://github.com/user-attachments/assets/753b1fd5-3d87-47ff-b4d6-ba3d3d3c71ca" />
+
+### 4. Creating the Order Quantity Validation Function and Trigger
+
+<img width="697" height="625" alt="image" src="https://github.com/user-attachments/assets/0c774650-73f4-4a2a-9ee3-0285258434a0" />
+
+### 5. Testing the Trigger
+
+<img width="458" height="607" alt="image" src="https://github.com/user-attachments/assets/ecdc229b-5c7d-48b0-9882-9d358e6094dc" />
+
+Failed as expected
+
+### 6. Testing INNER JOIN – Blue Item Orders
+
+<img width="1583" height="803" alt="image" src="https://github.com/user-attachments/assets/33e5931e-b767-45f6-a370-382d61d76406" />
+
+Laptop order shown correctly
+
+### 7. Testing LEFT JOIN – Employees and Orders
+
+<img width="1584" height="770" alt="image" src="https://github.com/user-attachments/assets/e3c5b032-dc3d-4c10-80ac-e11370e47018" />
+
+Correctly shows customers with their orders
+
+### 8. Testing RIGHT JOIN – Customers and Orders
+
+<img width="1583" height="774" alt="image" src="https://github.com/user-attachments/assets/e50e64b0-5ce9-4ea2-97d5-cc56cf1e560f" />
+
+Can see both customers and their matching orders
+
+## 9. Normalisation – Review and Improvements
+
+Normalisation is the process of organising data into separate, related tables to reduce unnecessary duplication and improve data consistency.
+
+In this assignment, the database uses a star schema, with the `orders` fact table connected to five dimension tables.
+
+### Existing Normalisation
+
+The database already separates several types of information:
+
+- Customer details are stored in the `customer` table rather than repeated in every order.
+- Item details are stored in the `items` table.
+- Employee details are stored in the `employee` table.
+- Warehouse information is stored in the `warehouse` table.
+- Date and quarter information is stored in the `date_quarter` table.
+
+The `orders` table uses foreign keys to reference these tables. This reduces duplication and means that information can be updated in one place.
+
+### Potential Improvements
+
+Although the database is already structured to reduce duplication, there are potential improvements:
+
+- The `date_quarter` table could include additional date attributes, such as the full date, month name and financial year, to support more detailed reporting.
+- The warehouse manager's details could be stored in a separate employee relationship rather than as a text field if managers need to be linked to employee records.
+- Customer addresses could be separated into individual fields, such as street, city and postcode, to make filtering and reporting easier.
+- Additional validation could be introduced for fields such as phone numbers and dates.
+
+### Conclusion
+
+The database demonstrates normalisation by separating customers, items, employees and warehouses into individual tables and connecting them through foreign keys.
+
+This reduces unnecessary duplication, improves consistency and makes the database easier to maintain. Further improvements could make the data more structured and support more advanced reporting.
+
+
+
+
+
+
+
+
+
